@@ -1,0 +1,338 @@
+---
+import { weddingConfig } from '../config/wedding';
+
+const { rsvp } = weddingConfig;
+const formspreeEndpoint = import.meta.env.PUBLIC_FORMSPREE_ENDPOINT || '';
+const guestOptions = Array.from({ length: rsvp.maxGuests }, (_, i) => i + 1);
+---
+
+<section id="rsvp" class="border-b border-border bg-canvas py-20 sm:py-28">
+  <div class="mx-auto max-w-2xl px-6 sm:px-8">
+    <div class="text-center">
+      <p class="text-xs font-medium uppercase tracking-[0.24em] text-accent">
+        {rsvp.eyebrow}
+      </p>
+      <h2 class="mt-3 font-serif text-4xl font-medium text-ink sm:text-5xl">
+        {rsvp.heading}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-muted">
+        {rsvp.intro}
+      </p>
+    </div>
+
+    <div class="mt-12 border border-border bg-surface p-7 sm:p-10">
+      <form
+        id="rsvp-form"
+        data-endpoint={formspreeEndpoint}
+        data-attending-msg={rsvp.successMessage}
+        data-declining-msg={rsvp.declineSuccessMessage}
+        data-submit-label={rsvp.submitLabel}
+        data-submitting-label={rsvp.submittingLabel}
+        class="space-y-6"
+        novalidate
+      >
+        <div>
+          <label
+            for="rsvp-full-name"
+            class="block text-xs font-medium uppercase tracking-[0.16em] text-ink-muted"
+          >
+            Full Name <span class="text-terracotta">*</span>
+          </label>
+          <input
+            id="rsvp-full-name"
+            name="fullName"
+            type="text"
+            required
+            autocomplete="name"
+            placeholder="Alex Morgan"
+            class="mt-2 block w-full border border-border bg-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label
+            for="rsvp-email"
+            class="block text-xs font-medium uppercase tracking-[0.16em] text-ink-muted"
+          >
+            Email Address <span class="text-terracotta">*</span>
+          </label>
+          <input
+            id="rsvp-email"
+            name="email"
+            type="email"
+            required
+            autocomplete="email"
+            placeholder="alex@example.com"
+            class="mt-2 block w-full border border-border bg-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none"
+          />
+        </div>
+
+        <fieldset>
+          <legend class="block text-xs font-medium uppercase tracking-[0.16em] text-ink-muted">
+            Attendance <span class="text-terracotta">*</span>
+          </legend>
+          <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <label class="flex cursor-pointer items-center gap-3 border border-border bg-canvas px-4 py-3.5 text-sm text-ink transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-canvas-alt">
+              <input
+                type="radio"
+                name="attendance"
+                value="attending"
+                required
+                checked
+                class="h-4 w-4 accent-ink"
+              />
+              <span>{rsvp.attendingLabel}</span>
+            </label>
+
+            <label class="flex cursor-pointer items-center gap-3 border border-border bg-canvas px-4 py-3.5 text-sm text-ink transition-colors hover:border-ink has-[:checked]:border-ink has-[:checked]:bg-canvas-alt">
+              <input
+                type="radio"
+                name="attendance"
+                value="declining"
+                required
+                class="h-4 w-4 accent-ink"
+              />
+              <span>{rsvp.decliningLabel}</span>
+            </label>
+          </div>
+        </fieldset>
+        <!-- Guest Details (dynamically hidden & disabled when declining) -->
+        <div id="rsvp-guest-details" class="space-y-6">
+          <div>
+            <label
+              for="rsvp-guests"
+              class="block text-xs font-medium uppercase tracking-[0.16em] text-ink-muted"
+            >
+              Total Guests (Max {rsvp.maxGuests}) <span class="text-terracotta">*</span>
+            </label>
+            <select
+              id="rsvp-guests"
+              name="totalGuests"
+              class="mt-2 block w-full border border-border bg-canvas px-4 py-3 text-sm text-ink focus:border-accent focus:outline-none"
+            >
+              {
+                guestOptions.map((count) => (
+                  <option value={count}>
+                    {count} {count === 1 ? 'Guest' : 'Guests'}
+                  </option>
+                ))
+              }
+            </select>
+          </div>
+
+          <div>
+            <label
+              for="rsvp-dietary"
+              class="block text-xs font-medium uppercase tracking-[0.16em] text-ink-muted"
+            >
+              Dietary Restrictions
+            </label>
+            <textarea
+              id="rsvp-dietary"
+              name="dietaryRestrictions"
+              rows={3}
+              placeholder={rsvp.dietaryPlaceholder}
+              class="mt-2 block w-full border border-border bg-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none"
+            ></textarea>
+          </div>
+
+          <div>
+            <label
+              for="rsvp-song"
+              class="block text-xs font-medium uppercase tracking-[0.16em] text-ink-muted"
+            >
+              Song Request
+            </label>
+            <input
+              id="rsvp-song"
+              name="songRequest"
+              type="text"
+              placeholder={rsvp.songPlaceholder}
+              class="mt-2 block w-full border border-border bg-canvas px-4 py-3 text-sm text-ink placeholder:text-ink-muted/60 focus:border-accent focus:outline-none"
+            />
+          </div>
+        </div>
+
+        <div
+          id="rsvp-error"
+          role="alert"
+          aria-live="polite"
+          class="hidden border border-terracotta/50 bg-terracotta/10 px-4 py-3 text-sm text-ink"
+        ></div>
+
+        <button
+          id="rsvp-submit-btn"
+          type="submit"
+          class="w-full cursor-pointer border border-ink bg-ink px-6 py-4 text-xs font-medium uppercase tracking-[0.2em] text-canvas transition-colors hover:border-accent-dark hover:bg-accent-dark disabled:cursor-not-allowed disabled:opacity-60"
+        >
+          {rsvp.submitLabel}
+        </button>
+      </form>
+
+      <div
+        id="rsvp-confirmation"
+        role="status"
+        aria-live="polite"
+        class="hidden py-6 text-center"
+      >
+        <p class="text-xs font-medium uppercase tracking-[0.22em] text-accent">
+          Response Recorded
+        </p>
+        <h3 class="mt-2 font-serif text-3xl font-medium text-ink">
+          {rsvp.successTitle}
+        </h3>
+        <p id="rsvp-confirmation-message" class="mt-3 text-sm leading-relaxed text-ink-muted"></p>
+        <button
+          id="rsvp-reset-btn"
+          type="button"
+          class="mt-6 cursor-pointer border border-border bg-canvas px-5 py-2.5 text-xs font-medium uppercase tracking-[0.16em] text-ink transition-colors hover:border-ink"
+        >
+          Submit Another Response
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<script>
+  const form = document.getElementById('rsvp-form') as HTMLFormElement | null;
+  const guestDetailsEl = document.getElementById('rsvp-guest-details');
+  const guestsSelect = document.getElementById('rsvp-guests') as HTMLSelectElement | null;
+  const dietaryInput = document.getElementById('rsvp-dietary') as HTMLTextAreaElement | null;
+  const songInput = document.getElementById('rsvp-song') as HTMLInputElement | null;
+  const errorBox = document.getElementById('rsvp-error');
+  const submitBtn = document.getElementById('rsvp-submit-btn') as HTMLButtonElement | null;
+  const confirmationBox = document.getElementById('rsvp-confirmation');
+  const confirmationMsg = document.getElementById('rsvp-confirmation-message');
+  const resetBtn = document.getElementById('rsvp-reset-btn');
+  const attendanceRadios = document.querySelectorAll<HTMLInputElement>('input[name="attendance"]');
+
+  function getSelectedAttendance(): string {
+    const checked = document.querySelector<HTMLInputElement>('input[name="attendance"]:checked');
+    return checked ? checked.value : 'attending';
+  }
+
+  function syncGuestDetailsVisibility() {
+    const isDeclining = getSelectedAttendance() === 'declining';
+    if (guestDetailsEl) {
+      guestDetailsEl.classList.toggle('hidden', isDeclining);
+      guestDetailsEl.setAttribute('aria-hidden', String(isDeclining));
+    }
+    if (guestsSelect) guestsSelect.disabled = isDeclining;
+    if (dietaryInput) dietaryInput.disabled = isDeclining;
+    if (songInput) songInput.disabled = isDeclining;
+  }
+
+  function showFormError(message: string) {
+    if (!errorBox) return;
+    errorBox.textContent = message;
+    errorBox.classList.remove('hidden');
+  }
+
+  function clearFormError() {
+    if (!errorBox) return;
+    errorBox.textContent = '';
+    errorBox.classList.add('hidden');
+  }
+
+  attendanceRadios.forEach((radio) => {
+    radio.addEventListener('change', () => {
+      syncGuestDetailsVisibility();
+      clearFormError();
+    });
+  });
+
+  syncGuestDetailsVisibility();
+
+  form?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    clearFormError();
+
+    const nameInput = document.getElementById('rsvp-full-name') as HTMLInputElement | null;
+    const emailInput = document.getElementById('rsvp-email') as HTMLInputElement | null;
+
+    const fullName = nameInput?.value.trim() || '';
+    const email = emailInput?.value.trim() || '';
+    const attendance = getSelectedAttendance();
+
+    if (!fullName) {
+      showFormError('Please enter your full name.');
+      nameInput?.focus();
+      return;
+    }
+
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showFormError('Please enter a valid email address.');
+      emailInput?.focus();
+      return;
+    }
+
+    const endpoint = form.dataset.endpoint?.trim() || '';
+    const submitLabel = form.dataset.submitLabel || 'Send RSVP';
+    const submittingLabel = form.dataset.submittingLabel || 'Sending...';
+    const attendingMsg = form.dataset.attendingMsg || 'Thank you! Your RSVP has been recorded.';
+    const decliningMsg = form.dataset.decliningMsg || 'Thank you for letting us know.';
+
+    const payload = {
+      fullName,
+      email,
+      attendance,
+      totalGuests: attendance === 'attending' ? Number(guestsSelect?.value || 1) : 0,
+      dietaryRestrictions: attendance === 'attending' ? dietaryInput?.value.trim() || '' : '',
+      songRequest: attendance === 'attending' ? songInput?.value.trim() || '' : '',
+    };
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = submittingLabel;
+    }
+
+    try {
+      if (!endpoint) {
+        console.info(
+          '[RSVP Simulation Mode] PUBLIC_FORMSPREE_ENDPOINT is unset. Simulated RSVP payload:',
+          payload
+        );
+        await new Promise((resolve) => setTimeout(resolve, 450));
+      } else {
+        const response = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (!response.ok) {
+          throw new Error(`Submission failed with status ${response.status}`);
+        }
+      }
+
+      form.classList.add('hidden');
+      if (confirmationMsg) {
+        confirmationMsg.textContent = attendance === 'attending' ? attendingMsg : decliningMsg;
+      }
+      confirmationBox?.classList.remove('hidden');
+    } catch (_error) {
+      showFormError(
+        'We encountered an issue sending your RSVP. Your details are still here—please try again in a moment.'
+      );
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
+      }
+    }
+  });
+
+  resetBtn?.addEventListener('click', () => {
+    form?.reset();
+    syncGuestDetailsVisibility();
+    clearFormError();
+    confirmationBox?.classList.add('hidden');
+    form?.classList.remove('hidden');
+  });
+</script>
+

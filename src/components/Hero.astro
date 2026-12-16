@@ -1,0 +1,133 @@
+---
+import { weddingConfig } from '../config/wedding';
+
+const { hero, weddingDate, venue } = weddingConfig;
+const calendarPayload = JSON.stringify(hero.calendarEvent);
+---
+
+<section class="border-b border-border bg-canvas pt-14 pb-20 sm:pt-20 sm:pb-28">
+  <div class="mx-auto max-w-6xl px-6 sm:px-8">
+    <div class="mx-auto max-w-3xl text-center">
+      <p class="text-xs font-medium uppercase tracking-[0.26em] text-accent">
+        {hero.eyebrow}
+      </p>
+      <h1 class="mt-4 font-serif text-5xl font-medium tracking-tight text-ink sm:text-7xl">
+        {hero.headline}
+      </h1>
+      <p class="mt-5 font-serif text-xl italic text-ink-muted sm:text-2xl">
+        {weddingDate.dayOfWeek}, {weddingDate.display} · {venue.fullLocation}
+      </p>
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-ink-muted sm:text-lg">
+        {hero.intro}
+      </p>
+
+      <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+        <a
+          href="#rsvp"
+          class="w-full border border-ink bg-ink px-8 py-3.5 text-center text-xs font-medium uppercase tracking-[0.2em] text-canvas transition-colors hover:border-accent-dark hover:bg-accent-dark sm:w-auto"
+        >
+          {hero.rsvpCtaLabel}
+        </a>
+        <button
+          id="add-to-calendar-btn"
+          type="button"
+          data-calendar={calendarPayload}
+          class="inline-flex w-full cursor-pointer items-center justify-center gap-2 border border-border bg-surface px-8 py-3.5 text-xs font-medium uppercase tracking-[0.2em] text-ink transition-colors hover:border-ink sm:w-auto"
+        >
+          <svg
+            class="h-4 w-4 text-accent"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+            aria-hidden="true"
+          >
+            <rect x="3" y="5" width="18" height="16" rx="1" />
+            <path d="M16 3v4M8 3v4M3 10h18" />
+          </svg>
+          {hero.calendarCtaLabel}
+        </button>
+      </div>
+    </div>
+
+    <figure class="mt-14 overflow-hidden border border-border bg-canvas-alt sm:mt-16">
+      <div class="aspect-[16/10] w-full">
+        <img
+          src={hero.image}
+          alt={hero.imageAlt}
+          class="h-full w-full object-cover"
+          loading="eager"
+        />
+      </div>
+      <figcaption class="border-t border-border bg-surface px-5 py-3 text-center text-xs uppercase tracking-[0.2em] text-ink-muted">
+        {venue.name} · {venue.city}
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<script>
+  interface CalendarEventData {
+    title: string;
+    description: string;
+    location: string;
+    startIso: string;
+    endIso: string;
+    filename: string;
+  }
+
+  function toIcsUtc(isoString: string): string {
+    const date = new Date(isoString);
+    return date.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
+  }
+
+  function escapeIcsText(value: string): string {
+    return value
+      .replace(/\\/g, '\\\\')
+      .replace(/\n/g, '\\n')
+      .replace(/,/g, '\\,')
+      .replace(/;/g, '\\;');
+  }
+
+  const calButton = document.getElementById('add-to-calendar-btn');
+  calButton?.addEventListener('click', () => {
+    const raw = calButton.getAttribute('data-calendar');
+    if (!raw) return;
+
+    const eventData: CalendarEventData = JSON.parse(raw);
+    const nowUtc = toIcsUtc(new Date().toISOString());
+    const startUtc = toIcsUtc(eventData.startIso);
+    const endUtc = toIcsUtc(eventData.endIso);
+    const uid = `wedding-${startUtc}@claraandjulian.local`;
+
+    const icsLines = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Wedding Website//Calendar Export//EN',
+      'CALSCALE:GREGORIAN',
+      'METHOD:PUBLISH',
+      'BEGIN:VEVENT',
+      `UID:${uid}`,
+      `DTSTAMP:${nowUtc}`,
+      `DTSTART:${startUtc}`,
+      `DTEND:${endUtc}`,
+      `SUMMARY:${escapeIcsText(eventData.title)}`,
+      `DESCRIPTION:${escapeIcsText(eventData.description)}`,
+      `LOCATION:${escapeIcsText(eventData.location)}`,
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ];
+
+    const blob = new Blob([icsLines.join('\r\n')], {
+      type: 'text/calendar;charset=utf-8',
+    });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = eventData.filename || 'wedding-event.ics';
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  });
+</script>

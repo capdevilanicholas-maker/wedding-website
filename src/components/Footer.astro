@@ -1,0 +1,49 @@
+---
+import { weddingConfig } from '../config/wedding';
+
+const { couple, weddingDate, venue, contactEmail, footer } = weddingConfig;
+---
+
+<footer class="bg-canvas-alt py-16 text-center">
+  <div class="mx-auto max-w-4xl px-6 sm:px-8">
+    <div
+      class="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-accent/50 font-serif text-base tracking-widest text-ink"
+      aria-hidden="true"
+    >
+      {couple.monogram}
+    </div>
+
+    <p class="mt-4 font-serif text-2xl text-ink">{couple.displayNames}</p>
+    <p class="mt-1 text-xs uppercase tracking-[0.2em] text-ink-muted">
+      {weddingDate.display} · {venue.city}
+    </p>
+
+    <p class="mt-5 text-sm text-ink-muted">
+      Questions? Reach out to{' '}
+      <a
+        href={`mailto:${contactEmail}`}
+        class="underline decoration-border underline-offset-4 transition-colors hover:text-ink"
+      >
+        {contactEmail}
+      </a>
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <a
+        href="#top"
+        class="border border-border bg-surface px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-ink transition-colors hover:border-ink"
+      >
+        {footer.backToTopLabel}
+      </a>
+      <button
+        type="button"
+        data-lock-site
+        class="cursor-pointer border border-border bg-surface px-5 py-2.5 text-xs font-medium uppercase tracking-[0.18em] text-ink-muted transition-colors hover:border-ink hover:text-ink"
+      >
+        {footer.lockSiteLabel}
+      </button>
+    </div>
+
+    <p class="mt-8 text-xs text-ink-muted/80">{footer.note}</p>
+  </div>
+</footer>

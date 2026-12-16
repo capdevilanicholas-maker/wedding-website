@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="1000" fill="#ECE7DE"/>
+  <rect x="32" y="32" width="736" height="936" stroke="#D8D1C5" stroke-width="2"/>
+  <circle cx="400" cy="360" r="125" fill="#738276" opacity="0.35"/>
+  <path d="M210 780 C 210 610, 590 610, 590 780 Z" fill="#738276" opacity="0.55"/>
+  <circle cx="400" cy="360" r="95" fill="#B87A62" opacity="0.22"/>
+  <text x="400" y="865" text-anchor="middle" font-family="Georgia, serif" font-size="24" letter-spacing="6" fill="#262523" opacity="0.6">PORTRAIT</text>
+</svg>

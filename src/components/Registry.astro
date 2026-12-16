@@ -1,0 +1,56 @@
+---
+import { weddingConfig } from '../config/wedding';
+
+const { registry } = weddingConfig;
+---
+
+<section id="registry" class="border-b border-border bg-canvas py-20 sm:py-28">
+  <div class="mx-auto max-w-6xl px-6 sm:px-8">
+    <div class="mx-auto max-w-2xl text-center">
+      <p class="text-xs font-medium uppercase tracking-[0.24em] text-accent">
+        {registry.eyebrow}
+      </p>
+      <h2 class="mt-3 font-serif text-4xl font-medium text-ink sm:text-5xl">
+        {registry.heading}
+      </h2>
+      <p class="mt-4 text-base leading-relaxed text-ink-muted">
+        {registry.intro}
+      </p>
+    </div>
+
+    <div class="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+      {
+        registry.items.map((item) => (
+          <article class="flex flex-col justify-between border border-border bg-surface p-8">
+            <div>
+              <p class="text-xs font-medium uppercase tracking-[0.2em] text-terracotta">
+                {item.category}
+              </p>
+              <h3 class="mt-3 font-serif text-3xl font-medium text-ink">
+                {item.name}
+              </h3>
+              <p class="mt-4 text-sm leading-relaxed text-ink-muted">
+                {item.description}
+              </p>
+            </div>
+
+            <div class="mt-8">
+              <a
+                href={item.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex w-full items-center justify-center border border-ink px-5 py-3 text-xs font-medium uppercase tracking-[0.18em] text-ink transition-colors hover:bg-ink hover:text-canvas"
+              >
+                {item.ctaLabel}
+              </a>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <p class="mx-auto mt-10 max-w-xl text-center text-xs leading-relaxed text-ink-muted">
+      {registry.note}
+    </p>
+  </div>
+</section>

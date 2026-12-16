@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  /* Semantic Color Palette */
+  --color-canvas: #FAF8F5;
+  --color-canvas-alt: #F2EFE9;
+  --color-surface: #FFFFFF;
+  --color-ink: #262523;
+  --color-ink-muted: #5E5B55;
+  --color-accent: #738276;
+  --color-accent-dark: #5A685D;
+  --color-terracotta: #B87A62;
+  --color-border: #E2DDD5;
+
+  /* Editorial Typography */
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--color-ink);
+  }
+
+  /* Offset anchor scrolling beneath sticky navigation */
+  section[id],
+  main[id] {
+    scroll-margin-top: 5.25rem;
+  }
+
+  /* Accessible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* FOUC Prevention for Client-Side Password Gate */
+html[data-auth="locked"] #site-content {
+  display: none !important;
+}
+
+html[data-auth="unlocked"] #password-gate {
+  display: none !important;
+}
+
+/* Subtle Shake Feedback for Invalid Password */
+@keyframes gate-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(7px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(4px); }
+}
+
+.animate-gate-shake {
+  animation: gate-shake 0.38s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

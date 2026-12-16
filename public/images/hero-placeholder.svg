@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EDE8DF"/>
+      <stop offset="100%" stop-color="#FAF8F5"/>
+    </linearGradient>
+    <linearGradient id="hill1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8A998C"/>
+      <stop offset="100%" stop-color="#6B7A6E"/>
+    </linearGradient>
+    <linearGradient id="hill2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#C9D0C7"/>
+      <stop offset="100%" stop-color="#9EAB9E"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="url(#sky)"/>
+  <circle cx="1180" cy="250" r="96" fill="#E3C7B8" opacity="0.65"/>
+  <path d="M0 640 C 320 520, 620 560, 960 640 C 1220 700, 1420 590, 1600 610 L 1600 1000 L 0 1000 Z" fill="url(#hill2)"/>
+  <path d="M0 720 C 280 650, 560 760, 900 690 C 1180 630, 1410 710, 1600 680 L 1600 1000 L 0 1000 Z" fill="url(#hill1)"/>
+  <path d="M0 840 C 420 790, 920 880, 1600 810 L 1600 1000 L 0 1000 Z" fill="#5A685D" opacity="0.85"/>
+  <g stroke="#FAF8F5" stroke-width="1.5" opacity="0.7">
+    <rect x="64" y="64" width="1472" height="872"/>
+  </g>
+  <g fill="#262523" opacity="0.55">
+    <text x="800" y="455" text-anchor="middle" font-family="Georgia, serif" font-size="36" letter-spacing="10">ESTATE GARDENS</text>
+    <text x="800" y="505" text-anchor="middle" font-family="sans-serif" font-size="16" letter-spacing="6">REPLACE WITH HERO PHOTOGRAPHY</text>
+  </g>
+</svg>

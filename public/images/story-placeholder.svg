@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" fill="none" preserveAspectRatio="xMidYMid slice">
+  <rect width="800" height="1000" fill="#EFEAE1"/>
+  <rect x="36" y="36" width="728" height="928" stroke="#D5CEC2" stroke-width="2"/>
+  <circle cx="400" cy="410" r="185" fill="#DCE2DA"/>
+  <path d="M180 780 C 260 610, 540 610, 620 780 Z" fill="#738276" opacity="0.75"/>
+  <path d="M320 470 C 350 350, 420 310, 470 390 C 510 450, 440 530, 370 520 Z" fill="#B87A62" opacity="0.5"/>
+  <text x="400" y="855" text-anchor="middle" font-family="Georgia, serif" font-size="26" letter-spacing="6" fill="#262523" opacity="0.65">OUR STORY</text>
+  <text x="400" y="892" text-anchor="middle" font-family="sans-serif" font-size="13" letter-spacing="4" fill="#5E5B55" opacity="0.8">MILESTONE PHOTOGRAPH</text>
+</svg>
